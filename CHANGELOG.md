@@ -4,6 +4,8 @@ All notable changes to this repository are listed here. The version of this repo
 
 ## [Unreleased]
 
+- **The coverage floor is raised from 85 to 98 percent (measured 99.4):** the command lines of the set tools are tested where they must say no (a copy that differs, a wrong usage, a set that does not match itself, a fault that the report does not name), the comparison of the carriers of the URTC family with what the set renders, and the entry point that runs when each tool is started as a script.
+
 - **A repository expected to carry the lock and without it fails the check:** until now it was only counted. `tooling_registry.py check` and the fleet simulation fail by default; `--allow-missing-lock` only counts it, for a repository that is being added.
 
 ## [0.0.9] - Union coverage of the C host suites, optional strict evidence check, one Unreleased heading and zizmor analysis
