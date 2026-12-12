@@ -43,7 +43,7 @@ class BadNamesTests(unittest.TestCase):
         self.assertEqual(tracked.bad_names(["C/x.txt"]), ["C/x.txt"])
 
     def test_a_user_profile_folder_at_the_root_is_refused_in_any_case(self):
-        for name in ("Users/juane/x.txt", "users/juane/x.txt", "Documents and Settings/x"):
+        for name in ("Users/someone/x.txt", "users/someone/x.txt", "Documents and Settings/x"):
             with self.subTest(name=name):
                 self.assertEqual(tracked.bad_names([name]), [name])
 
