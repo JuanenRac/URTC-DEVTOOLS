@@ -12,14 +12,14 @@
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Tests-180-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Honesty check - what actually runs today:** this repository holds the 17 files that the repositories of the family carry as the same copy, a small tool that lists them and checks the copies this repository carries itself, tests and documentation. All of it runs and is tested in CI. The lock file is written and checked by URTC-DOCS; every repository of the family carries a lock, and nothing here has run on hardware.
+**Honesty check - what actually runs today:** this repository holds the 16 files that the repositories of the family carry as the same copy, a small tool that lists them and checks the copies this repository carries itself, tests and documentation. All of it runs and is tested in CI. The lock file is written and checked by URTC-DOCS; every repository of the family carries a lock, and nothing here has run on hardware.
 
 ---
 
@@ -27,7 +27,7 @@
 
 | | |
 |---|---|
-| Version | `0.1.0` |
+| Version | `0.1.1` |
 | Maturity | Scaffolding |
 | Tests | 180 (`python -m unittest discover -s tests`) |
 | Stack | Python / GitHub Actions / JSON |
@@ -51,7 +51,7 @@
 
 The tools that every repository of the family carries as the same copy, gathered in one place and given a version:
 
-* [`files/`](files): the canonical copy of the 17 shared files (the documentation-policy and README-parity checks, the picture generators, the live panel of the build scripts, the manifest version bumper, the status-light check and the dashboard notice). The name of the repository is written `<REPO>` and replaced when a file is put into a repository.
+* [`files/`](files): the canonical copy of the 16 shared files (the documentation-policy and README-parity checks, the picture generators, the live panel of the build scripts, the manifest version bumper and the status-light check). The name of the repository is written `<REPO>` and replaced when a file is put into a repository.
 * The **version of this repository is the version of the set**; the [changelog](CHANGELOG.md) says what changed in each version.
 * A **lock file** in each repository, `tools/devtools.lock.json`, written by `tools/sync_repo_tools.py` of URTC-DOCS: the version of the set and the SHA-256 of every copy. `tools/check_repo_tools.py` finds a copy that was edited by hand and, when this repository is next to the others, a copy that fell behind. See [the lock format](docs/LOCK_FORMAT.md).
 * Every repository stays buildable and checkable with its own checkout: the lock is a file of the repository and nothing needs the network.
@@ -101,7 +101,7 @@ The suite has 180 tests (`python -m unittest discover -s tests`). They check tha
 
 ```text
 URTC-DEVTOOLS/
-├── files/                                     the 17 canonical files, at the path they have in every repository
+├── files/                                     the 16 canonical files, at the path they have in every repository
 ├── tools/                                     the check of the set, the repository validation and the copies this repository carries
 ├── tests/                                     unit tests of the set, of the lock and of the repository
 ├── docs/                                      the lock format and how to take the set

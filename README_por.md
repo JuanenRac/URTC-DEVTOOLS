@@ -12,14 +12,14 @@
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Tests-180-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verificação de honestidade - o que funciona hoje:** este repositório contém os 17 ficheiros que os repositórios da família levam como a mesma cópia, uma pequena ferramenta que os lista e verifica as cópias que o próprio repositório leva, testes e documentação. Tudo é executado e testado na CI. O ficheiro de bloqueio é escrito e verificado pelo URTC-DOCS; todos os repositórios da família levam um, e nada disto foi executado em hardware.
+**Verificação de honestidade - o que funciona hoje:** este repositório contém os 16 ficheiros que os repositórios da família levam como a mesma cópia, uma pequena ferramenta que os lista e verifica as cópias que o próprio repositório leva, testes e documentação. Tudo é executado e testado na CI. O ficheiro de bloqueio é escrito e verificado pelo URTC-DOCS; todos os repositórios da família levam um, e nada disto foi executado em hardware.
 
 ---
 
@@ -27,7 +27,7 @@
 
 | | |
 |---|---|
-| Versão | `0.1.0` |
+| Versão | `0.1.1` |
 | Maturidade | Estrutura inicial |
 | Testes | 180 (`python -m unittest discover -s tests`) |
 | Tecnologia | Python / GitHub Actions / JSON |
@@ -51,7 +51,7 @@
 
 As ferramentas que cada repositório da família leva como a mesma cópia, reunidas num só sítio e com uma versão:
 
-* [`files/`](files): a cópia canónica dos 17 ficheiros partilhados (as verificações da política de documentação e da paridade dos README, os geradores de imagens, o painel em direto dos scripts de compilação, a ferramenta que sobe a versão do manifesto, a verificação das luzes de estado e o aviso ao painel). O nome do repositório escreve-se `<REPO>` e é substituído quando um ficheiro é colocado num repositório.
+* [`files/`](files): a cópia canónica dos 16 ficheiros partilhados (as verificações da política de documentação e da paridade dos README, os geradores de imagens, o painel em direto dos scripts de compilação, a ferramenta que sobe a versão do manifesto e a verificação das luzes de estado). O nome do repositório escreve-se `<REPO>` e é substituído quando um ficheiro é colocado num repositório.
 * A **versão deste repositório é a versão do conjunto**; o [registo de alterações](CHANGELOG.md) diz o que mudou em cada versão.
 * Um **ficheiro de bloqueio** em cada repositório, `tools/devtools.lock.json`, escrito por `tools/sync_repo_tools.py` do URTC-DOCS: a versão do conjunto e o SHA-256 de cada cópia. `tools/check_repo_tools.py` encontra uma cópia editada à mão e, quando este repositório está ao lado dos outros, uma cópia desatualizada. Veja [o formato do bloqueio](docs/LOCK_FORMAT.md).
 * Cada repositório continua a poder ser compilado e verificado com o seu próprio checkout: o bloqueio é um ficheiro do repositório e nada precisa da rede.
@@ -101,7 +101,7 @@ A bateria tem 180 testes (`python -m unittest discover -s tests`). Verificam que
 
 ```text
 URTC-DEVTOOLS/
-├── files/                                     os 17 ficheiros canónicos, no caminho que têm em cada repositório
+├── files/                                     os 16 ficheiros canónicos, no caminho que têm em cada repositório
 ├── tools/                                     a verificação do conjunto, a validação do repositório e as cópias que este repositório leva
 ├── tests/                                     testes do conjunto, do bloqueio e do repositório
 ├── docs/                                      o formato do bloqueio e como tomar o conjunto

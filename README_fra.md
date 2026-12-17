@@ -12,14 +12,14 @@
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Tests-180-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Contrôle d'honnêteté - ce qui fonctionne aujourd'hui :** ce dépôt contient les 17 fichiers que les dépôts de la famille portent comme la même copie, un petit outil qui les liste et contrôle les copies que le dépôt porte lui-même, des tests et de la documentation. Tout cela s'exécute et est testé en CI. Le fichier de verrou est écrit et contrôlé par URTC-DOCS ; chaque dépôt de la famille en porte un, et rien ici n'a tourné sur du matériel.
+**Contrôle d'honnêteté - ce qui fonctionne aujourd'hui :** ce dépôt contient les 16 fichiers que les dépôts de la famille portent comme la même copie, un petit outil qui les liste et contrôle les copies que le dépôt porte lui-même, des tests et de la documentation. Tout cela s'exécute et est testé en CI. Le fichier de verrou est écrit et contrôlé par URTC-DOCS ; chaque dépôt de la famille en porte un, et rien ici n'a tourné sur du matériel.
 
 ---
 
@@ -27,7 +27,7 @@
 
 | | |
 |---|---|
-| Version | `0.1.0` |
+| Version | `0.1.1` |
 | Maturité | Ébauche |
 | Tests | 180 (`python -m unittest discover -s tests`) |
 | Technologie | Python / GitHub Actions / JSON |
@@ -51,7 +51,7 @@
 
 Les outils que chaque dépôt de la famille porte comme la même copie, réunis en un seul endroit et dotés d'une version :
 
-* [`files/`](files) : la copie canonique des 17 fichiers partagés (les contrôles de la politique de documentation et de la parité des README, les générateurs d'images, le panneau en direct des scripts de compilation, l'outil qui monte la version du manifeste, le contrôle des feux d'état et l'avis au tableau de bord). Le nom du dépôt est écrit `<REPO>` et remplacé quand un fichier est placé dans un dépôt.
+* [`files/`](files) : la copie canonique des 16 fichiers partagés (les contrôles de la politique de documentation et de la parité des README, les générateurs d'images, le panneau en direct des scripts de compilation, l'outil qui monte la version du manifeste et le contrôle des feux d'état). Le nom du dépôt est écrit `<REPO>` et remplacé quand un fichier est placé dans un dépôt.
 * La **version de ce dépôt est la version de l'ensemble** ; le [journal des modifications](CHANGELOG.md) dit ce qui a changé à chaque version.
 * Un **fichier de verrou** dans chaque dépôt, `tools/devtools.lock.json`, écrit par `tools/sync_repo_tools.py` d'URTC-DOCS : la version de l'ensemble et le SHA-256 de chaque copie. `tools/check_repo_tools.py` trouve une copie modifiée à la main et, quand ce dépôt est à côté des autres, une copie en retard. Voir [le format du verrou](docs/LOCK_FORMAT.md).
 * Chaque dépôt reste compilable et contrôlable avec sa propre copie de travail : le verrou est un fichier du dépôt et rien n'a besoin du réseau.
@@ -101,7 +101,7 @@ La suite compte 180 tests (`python -m unittest discover -s tests`). Ils vérifie
 
 ```text
 URTC-DEVTOOLS/
-├── files/                                     les 17 fichiers canoniques, au chemin qu'ils ont dans chaque dépôt
+├── files/                                     les 16 fichiers canoniques, au chemin qu'ils ont dans chaque dépôt
 ├── tools/                                     le contrôle de l'ensemble, la validation du dépôt et les copies que porte ce dépôt
 ├── tests/                                     tests de l'ensemble, du verrou et du dépôt
 ├── docs/                                      le format du verrou et comment prendre l'ensemble

@@ -278,28 +278,6 @@
       "urtc_sha256": "27615e9b6374cbb6cc21b52d52bad4e9db1c9307319a8910b4b75c4ecb9fe5c8"
     },
     {
-      "path": ".github/workflows/dashboard-dispatch.yml",
-      "kind": "ecosystem",
-      "in_set": true,
-      "same_in": [],
-      "reason": "The notice to the central dashboard names the family it belongs to.",
-      "sources": {
-        "URTC": {
-          "repo": "URTC-DEVTOOLS",
-          "path": "files/.github/workflows/dashboard-dispatch.yml"
-        },
-        "HYDRA": {
-          "repo": "HYDRA-UMC-SDK",
-          "path": "tools/canonical/dashboard-dispatch.yml"
-        },
-        "ARMOR": {
-          "repo": "ARMOR-COMMON",
-          "path": ".github/workflows/dashboard-dispatch.yml"
-        }
-      },
-      "urtc_sha256": "3478290f3b88075b5326043790dcf16ce930a60a213fd83a42bdd060c68e6da7"
-    },
-    {
       "path": ".github/actions/urtc-baseline/action.yml",
       "kind": "ecosystem",
       "in_set": true,
