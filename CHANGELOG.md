@@ -6,6 +6,8 @@ All notable changes to this repository are listed here. The version of this repo
 
 ## [0.1.1] - No scheduled triggers and a neutral profile name in the tests
 
+- **The set no longer carries the dashboard notice workflow:** the canonical copy `files/.github/workflows/dashboard-dispatch.yml`, its line in the registry and in the lock, the lists of the tests and the documents, the pictures and the eight README files are brought to the 16 files that remain, so the check of the set passes again now that this repository does not carry the notice.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The tests use a neutral profile name:** the fixtures that need a Windows profile path use `x`, not the name of a real account.
