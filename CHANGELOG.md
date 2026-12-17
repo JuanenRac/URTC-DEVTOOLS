@@ -4,6 +4,8 @@ All notable changes to this repository are listed here. The version of this repo
 
 ## [Unreleased]
 
+## [0.1.1] - No scheduled triggers and a neutral profile name in the tests
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The tests use a neutral profile name:** the fixtures that need a Windows profile path use `x`, not the name of a real account.
