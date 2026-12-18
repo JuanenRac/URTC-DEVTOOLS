@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """The README files and the file tree state how many shared files there are: the number the set really has."""
 import json
 import re
