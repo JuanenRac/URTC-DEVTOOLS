@@ -24,6 +24,7 @@ EXPECTED = {
     ".github/actions/urtc-baseline/action.yml",
     "bump_manifest_version.py",
     "tools/_doc_policy.py",
+    "tools/_profile_paths.py",
     "tools/_readme_parity.py",
     "tools/_readme_svg.py",
     "tools/_tracked_names.py",

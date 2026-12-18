@@ -14,7 +14,7 @@ The files under `files/` are the canonical copy of what every repository of the 
 
 | Group | Files |
 |---|---|
-| Documentation checks | `tools/_doc_policy.py`, `tools/_readme_parity.py`, `tools/_tracked_names.py` |
+| Documentation checks | `tools/_doc_policy.py`, `tools/_readme_parity.py`, `tools/_tracked_names.py`, `tools/_profile_paths.py` |
 | Pictures | `tools/_readme_svg.py`, `tools/make_architecture.py`, `tools/make_structure.py` |
 | Scripts | `tools/pretty_run.py`, `bump_manifest_version.py`, `tools/status_lights.py`, `test.sh`, `test.bat` (the test launchers), `tools/run_host_tests.py` (the executor of the host tests of the C firmware, carried only by the firmware repositories, each with its own `tools/host_tests.json`) |
 | README layout check | `tools/universal_readme_check.py` |
