@@ -4,6 +4,8 @@ All notable changes to this repository are listed here. The version of this repo
 
 ## [Unreleased]
 
+- **A versioned file can no longer name the home folder of a person:** `tools/ci_validate.py` runs the new `tools/_profile_paths.py` (the same check as URTC, URTC-COMMON and the other repositories of the family), which fails when a versioned text file holds a path such as `C:/Users/<name>/...` (with backslashes, or seen from WSL); placeholders such as `x` or `<workspace-root>` are fine. Tests in `tests/test_profile_paths.py`. The check is also one of the shared files: `files/tools/_profile_paths.py` is in the set and in the lock of this repository and in the tooling registry, so a repository can take it with the next version of the set.
+
 ## [0.1.1] - No scheduled triggers and a neutral profile name in the tests
 
 - **The set no longer carries the dashboard notice workflow:** the canonical copy `files/.github/workflows/dashboard-dispatch.yml`, its line in the registry and in the lock, the lists of the tests and the documents, the pictures and the eight README files are brought to the 16 files that remain, so the check of the set passes again now that this repository does not carry the notice.

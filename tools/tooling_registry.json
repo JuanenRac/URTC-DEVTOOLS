@@ -234,6 +234,20 @@
       "urtc_sha256": "24e1ba0a2b688fe57649e3318e156fcd90fb9455e3a6083ff1174c17d7534b17"
     },
     {
+      "path": "tools/_profile_paths.py",
+      "kind": "ecosystem",
+      "in_set": true,
+      "same_in": [],
+      "reason": "Only the URTC family carries it.",
+      "sources": {
+        "URTC": {
+          "repo": "URTC-DEVTOOLS",
+          "path": "files/tools/_profile_paths.py"
+        }
+      },
+      "urtc_sha256": "ce2fd91a825d0e63d544289bf8a6c27d825e4deebac7f7fb4e07305744f541ac"
+    },
+    {
       "path": "tools/make_architecture.py",
       "kind": "ecosystem",
       "in_set": true,
