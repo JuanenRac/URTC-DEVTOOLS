@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -69,6 +70,21 @@ class TakingTheSet(FleetCase):
         before = (self.fleet.repo("URTC") / fs.LOCK_FILE).read_bytes()
         self.fleet.take_set("URTC")
         self.assertEqual((self.fleet.repo("URTC") / fs.LOCK_FILE).read_bytes(), before)
+
+    def test_the_demonstration_names_a_family_that_is_not_clean_at_the_start(self):
+        with mock.patch.object(fs.VirtualFleet, "nightly", return_value=["a problem"]):
+            problems = fs.demonstration()
+        self.assertEqual(problems[0], "a family that just took the set is not clean")
+
+    def test_the_demonstration_names_a_new_version_that_left_a_repository_behind(self):
+        with mock.patch.object(fs.VirtualFleet, "check_all", return_value={}):
+            problems = fs.demonstration()
+        self.assertEqual(problems, ["a new version of the set did not leave every repository behind"])
+
+    def test_the_demonstration_names_a_family_that_does_not_heal(self):
+        with mock.patch.object(fs.VirtualFleet, "nightly", side_effect=[[], ["still wrong"]]):
+            problems = fs.demonstration()
+        self.assertEqual(problems, ["taking the set again did not heal the family"])
 
     def test_the_demonstration_passes(self):
         self.assertEqual(fs.demonstration(), [])
