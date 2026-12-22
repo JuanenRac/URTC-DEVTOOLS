@@ -4,6 +4,8 @@ All notable changes to this repository are listed here. The version of this repo
 
 ## [Unreleased]
 
+## [0.1.2] - Author headers, a check against paths into user folders and current copies of the table of versions
+
 ### Changed
 
 - The README now starts with the name and e-mail of the author.
