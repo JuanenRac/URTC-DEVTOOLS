@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parent
 PYPROJECT_FILE = ROOT / "pyproject.toml"
 INIT_FILE = ROOT / "src" / "urtc_common" / "__init__.py"
 
-PYPROJECT_VERSION_RE = re.compile(r'^version\s*=\s*"(\d+)\.(\d+)\.(\d+)"\s*$', re.MULTILINE)
-INIT_VERSION_RE = re.compile(r'^__version__\s*=\s*"(\d+)\.(\d+)\.(\d+)"\s*$', re.MULTILINE)
+PYPROJECT_VERSION_RE = re.compile(r'^version\s*=\s*"(\d+)\.(\d+)\.(\d+)"[ \t]*$', re.MULTILINE)
+INIT_VERSION_RE = re.compile(r'^__version__\s*=\s*"(\d+)\.(\d+)\.(\d+)"[ \t]*$', re.MULTILINE)
 
 
 def bump(major: int, minor: int, patch: int) -> tuple[int, int, int]:
