@@ -6,6 +6,7 @@ All notable changes to this repository are listed here. The version of this repo
 
 ### Changed
 
+- **The version odometer and the shared boundary checks are tested at their exact limits:** `tests/test_version_bump.py` covers every carry of the odometer of `bump_version.py` and of `bump_manifest_version.py` (three and four components, the step to four parts, the ceiling of each digit), the translation of a version into each native file, the reading and writing of a version, the changelog entry, the mirrored package versions, the lock files and the end-to-end bump and sync; `tests/test_vendored_policy_edges.py` covers the time limits read from the environment (zero, negative, `nan`, `inf`, text), the public/private boundary read without Git (binary files, skipped folders, a file without a final newline), the build and activate script checks, the parity of the translations and the file tree of a README; the suite has 333 tests and the READMEs say so.
 - **The three failure branches of the fleet demonstration are tested:** `tests/test_fleet_simulation.py` now covers a family that is not clean at the start, a new version of the set that leaves no repository behind, and a family that does not heal; the suite has 191 tests and the READMEs say so.
 
 ## [0.1.2] - Author headers, a check against paths into user folders and current copies of the table of versions
