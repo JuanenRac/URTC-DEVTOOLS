@@ -6,6 +6,8 @@ All notable changes to this repository are listed here. The version of this repo
 
 ### Changed
 
+- **The test launchers carry the licence line:** `files/test.sh` and `files/test.bat` (and the copies in this repository) start with the author line followed by `GPL-3.0-or-later - see LICENSE`, the same header as in the other family; the lock and the registry hold the new hashes.
+
 - **The three failure branches of the fleet demonstration are tested:** `tests/test_fleet_simulation.py` now covers a family that is not clean at the start, a new version of the set that leaves no repository behind, and a family that does not heal; the suite has 191 tests and the READMEs say so.
 
 ## [0.1.2] - Author headers, a check against paths into user folders and current copies of the table of versions

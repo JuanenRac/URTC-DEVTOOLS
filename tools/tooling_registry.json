@@ -157,7 +157,7 @@
           "path": "test.sh"
         }
       },
-      "urtc_sha256": "53e56d8c969ad3968765895e9a8763450f2f47f9e8fc9828fcffd7dd52563a29"
+      "urtc_sha256": "c68cb93142e75cec8e8032be68a77943bf4fb127b842940d6fef87b12340a751"
     },
     {
       "path": "test.bat",
@@ -178,7 +178,7 @@
           "path": "test.bat"
         }
       },
-      "urtc_sha256": "93b7bbb40d5770cbfd2449a1aa9650747f2f07896cfe3bab5d438790ce2e6484"
+      "urtc_sha256": "e7e6e35047383ae10907101b359616f362218612fd967847441705e9b38b4260"
     },
     {
       "path": "bump_manifest_version.py",
