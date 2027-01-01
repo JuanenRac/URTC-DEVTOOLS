@@ -55,11 +55,8 @@ if errorlevel 1 (
     py -3 tools\build_test.py
 )
 :tested
-if errorlevel 1 (
-    set "RESULT=1"
-) else (
-    set "RESULT=0"
-)
+rem 0 pass, 75 not done (skipped), anything else a failure: the number is kept
+set "RESULT=%ERRORLEVEL%"
 echo.
 %KEEP_OPEN%
 exit /b %RESULT%

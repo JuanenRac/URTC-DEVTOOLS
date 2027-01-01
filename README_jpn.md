@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | バージョン | `0.1.2` |
 | 成熟度 | 足場段階 |
-| テスト | 338 (`python -m unittest discover -s tests`) |
+| テスト | 343 (`python -m unittest discover -s tests`) |
 | 技術 | Python / GitHub Actions / JSON |
 | 対象 | 利用者の PC |
 | 実機での確認 | 対象外：ここにあるものはハードウェア上では動きません |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | 項目 | 状態 | リポジトリが示せること |
 | --- | :---: | --- |
-| ソフトウェア | 🟡 | セット、その一覧と検査。コンピューター上でのみ実行しており、セットを取り込み、壊され、直る仮想のリポジトリ群で試しています。ファミリーのすべてのリポジトリがロックを持ち、夜間の実行がそれらを比較します。 |
+| ソフトウェア | 🟡 | セット、その一覧と検査。コンピューター上でのみ実行しており、セットを取り込み、壊され、直る仮想のリポジトリ群で試しています。ファミリーのすべてのリポジトリがロックを持ち、手動で開始する比較がそれらを検査します。 |
 | テスト | 🟡 | テストスイートはプッシュごとに CI で通ります。 |
 | セキュリティ | 🟠 | ロックは SHA-256 ハッシュを記録し、編集されたコピーや古いコピーを見つけます。整合性の検査であり、署名ではありません。 |
 | ドキュメント | 🟡 | 8 言語の README とロックの形式があります。翻訳はネイティブによるレビューを受けていません。 |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # URTC-DOCS から：隣のリポ�
 
 ## 🧪 テスト
 
-テストスイートには 338 件のテストがあります（`python -m unittest discover -s tests`）。`files/` が共有ファイルだけを含むこと、各ファイルが有効でリポジトリ名で生成できること、編集または欠落したコピーが見つかること、このリポジトリのロックがファイルと版数に一致すること、そしてマニフェスト、変更履歴、ドキュメントを確認します。1 件は `files/` を URTC-DOCS のテンプレートと比較し、そのリポジトリが隣にないときはスキップされます。ロックの処理自体は URTC-DOCS でテストしています。
+テストスイートには 343 件のテストがあります（`python -m unittest discover -s tests`）。`files/` が共有ファイルだけを含むこと、各ファイルが有効でリポジトリ名で生成できること、編集または欠落したコピーが見つかること、このリポジトリのロックがファイルと版数に一致すること、そしてマニフェスト、変更履歴、ドキュメントを確認します。1 件は `files/` を URTC-DOCS のテンプレートと比較し、そのリポジトリが隣にないときはスキップされます。ロックの処理自体は URTC-DOCS でテストしています。
 
 ## 🏗️ ビルドとリリース
 
-`build.sh` / `build.bat` はセットの版数を上げ、コピーを検査し、テストを実行します。`build-test.sh` / `build-test.bat` は版数を変えずに検査します。`run.sh` / `run.bat` はセットを一覧します。セットの新しい版は、`files/` のファイルとそのコピーを変更し、まとまり全体で版数を一度だけ上げ、リポジトリにセットを取り込むことで作ります。[ガイド](docs/TAKING_THE_SET.md)を参照してください。
+`build.sh` / `build.bat` は版数を変えずにコピーを検査し、テストを実行します。`build-test.sh` / `build-test.bat` は版数を変えずに検査します。`run.sh` / `run.bat` はセットを一覧します。セットの新しい版は、`files/` のファイルとそのコピーを変更し、まとまり全体で版数を一度だけ上げ、リポジトリにセットを取り込むことで作ります。[ガイド](docs/TAKING_THE_SET.md)を参照してください。
 
 ## 📂 リポジトリの構成
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     セットの検査、リポジトリの検証、このリポジトリが持つコピー
 ├── tests/                                     セット、ロック、リポジトリの単体テスト
 ├── docs/                                      ロックの形式とセットの取り込み方
-├── .github/                                   CI、夜間比較、Issue と PR のテンプレート
+├── .github/                                   CI、手動の比較、Issue と PR のテンプレート
 ├── images/                                    バナーとこの README の図
 ├── build.sh build.bat                         ビルドスクリプト
 ├── build-test.sh build-test.bat               リポジトリを変更しないビルドとテストのスクリプト

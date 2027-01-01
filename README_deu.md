@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.2` |
 | Reifegrad | Gerüst |
-| Tests | 338 (`python -m unittest discover -s tests`) |
+| Tests | 343 (`python -m unittest discover -s tests`) |
 | Technik | Python / GitHub Actions / JSON |
 | Ziel | Der PC der Person, die es benutzt |
 | Auf echter Hardware | Nicht zutreffend: nichts hiervon läuft auf Hardware |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | Teil | Status | Was das Repository belegen kann |
 | --- | :---: | --- |
-| Software | 🟡 | Der Satz, seine Auflistung und seine Prüfung; nur auf einem Computer ausgeführt, an einer virtuellen Familie von Repositories, die den Satz übernimmt, kaputtgemacht wird und heilt; jedes Repository der Familie trägt die Sperrdatei, und ein nächtlicher Lauf vergleicht sie. |
+| Software | 🟡 | Der Satz, seine Auflistung und seine Prüfung; nur auf einem Computer ausgeführt, an einer virtuellen Familie von Repositories, die den Satz übernimmt, kaputtgemacht wird und heilt; jedes Repository der Familie trägt die Sperrdatei, und ein von Hand gestarteter Vergleich prüft sie. |
 | Tests | 🟡 | Die Testsuite besteht bei jedem Push in der CI. |
 | Sicherheit | 🟠 | Die Sperrdatei hält SHA-256-Hashes fest, um eine Änderung oder eine veraltete Kopie zu finden; sie ist eine Konsistenzprüfung, keine Signatur. |
 | Dokumentation | 🟡 | README in acht Sprachen und das Format der Sperrdatei; die Übersetzungen wurden nicht von Muttersprachlern geprüft. |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # aus URTC-DOCS: den Satz und die S
 
 ## 🧪 Tests
 
-Die Suite hat 338 Tests (`python -m unittest discover -s tests`). Sie prüfen, dass `files/` genau die gemeinsamen Dateien enthält, dass jede gültig ist und sich mit dem Namen eines Repositorys erzeugen lässt, dass eine geänderte oder fehlende Kopie gefunden wird, dass die Sperrdatei dieses Repositorys zu seinen Dateien und seiner Version passt, sowie Manifest, Änderungsprotokoll und Dokumente. Ein Test vergleicht `files/` mit der Vorlage von URTC-DOCS und wird übersprungen, wenn dieses Repository nicht daneben liegt. Die Logik der Sperrdatei wird in URTC-DOCS getestet.
+Die Suite hat 343 Tests (`python -m unittest discover -s tests`). Sie prüfen, dass `files/` genau die gemeinsamen Dateien enthält, dass jede gültig ist und sich mit dem Namen eines Repositorys erzeugen lässt, dass eine geänderte oder fehlende Kopie gefunden wird, dass die Sperrdatei dieses Repositorys zu seinen Dateien und seiner Version passt, sowie Manifest, Änderungsprotokoll und Dokumente. Ein Test vergleicht `files/` mit der Vorlage von URTC-DOCS und wird übersprungen, wenn dieses Repository nicht daneben liegt. Die Logik der Sperrdatei wird in URTC-DOCS getestet.
 
 ## 🏗️ Build und Veröffentlichung
 
-`build.sh` / `build.bat` erhöhen die Version des Satzes, prüfen die Kopien und führen die Tests aus; `build-test.sh` / `build-test.bat` prüfen, ohne eine Version zu ändern; `run.sh` / `run.bat` listen den Satz auf. Eine neue Version des Satzes entsteht, indem man eine Datei in `files/` und ihre Kopie ändert, die Version einmal für den ganzen Stapel erhöht und den Satz in die Repositories übernimmt; siehe [die Anleitung](docs/TAKING_THE_SET.md).
+`build.sh` / `build.bat` prüfen die Kopien und führen die Tests aus, ohne die Version zu ändern; `build-test.sh` / `build-test.bat` prüfen, ohne eine Version zu ändern; `run.sh` / `run.bat` listen den Satz auf. Eine neue Version des Satzes entsteht, indem man eine Datei in `files/` und ihre Kopie ändert, die Version einmal für den ganzen Stapel erhöht und den Satz in die Repositories übernimmt; siehe [die Anleitung](docs/TAKING_THE_SET.md).
 
 ## 📂 Struktur des Repositorys
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     die Prüfung des Satzes, die Validierung des Repositorys und die Kopien, die es selbst trägt
 ├── tests/                                     Tests des Satzes, der Sperrdatei und des Repositorys
 ├── docs/                                      das Format der Sperrdatei und wie man den Satz übernimmt
-├── .github/                                   CI, nächtlicher Vergleich, Vorlagen für Issues und Pull Requests
+├── .github/                                   CI, Vergleich von Hand, Vorlagen für Issues und Pull Requests
 ├── images/                                    Banner und Bilder dieser README
 ├── build.sh build.bat                         Build-Skripte
 ├── build-test.sh build-test.bat               Build- und Testskripte, die nichts im Repository ändern

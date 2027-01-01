@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.1.2` |
 | Madurez | Andamiaje |
-| Tests | 338 (`python -m unittest discover -s tests`) |
+| Tests | 343 (`python -m unittest discover -s tests`) |
 | Tecnología | Python / GitHub Actions / JSON |
 | Destino | El PC de quien lo usa |
 | En hardware real | No aplica: nada de esto se ejecuta en hardware |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | Parte | Estado | Lo que el repositorio puede demostrar |
 | --- | :---: | --- |
-| Software | 🟡 | El conjunto, su listado y su comprobación; ejecutado solo en un ordenador, sobre una familia virtual de repositorios que toma el conjunto, se rompe y se cura; todos los repositorios de la familia llevan el bloqueo y una ejecución nocturna los compara. |
+| Software | 🟡 | El conjunto, su listado y su comprobación; ejecutado solo en un ordenador, sobre una familia virtual de repositorios que toma el conjunto, se rompe y se cura; todos los repositorios de la familia llevan el bloqueo y una comparación lanzada a mano los comprueba. |
 | Pruebas | 🟡 | La batería de pruebas pasa en la CI en cada subida. |
 | Seguridad | 🟠 | El bloqueo guarda hashes SHA-256 para detectar una edición o una copia desfasada; es una comprobación de coherencia, no una firma. |
 | Documentación | 🟡 | README en ocho idiomas y el formato del bloqueo; las traducciones no las ha revisado ningún hablante nativo. |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # desde URTC-DOCS: poner el conjunt
 
 ## 🧪 Pruebas
 
-La batería tiene 338 pruebas (`python -m unittest discover -s tests`). Comprueban que `files/` contiene exactamente los archivos compartidos, que cada uno es válido y se genera con el nombre de un repositorio, que se detecta una copia editada o ausente, que el bloqueo de este repositorio coincide con sus archivos y su versión, y el manifiesto, el registro de cambios y los documentos. Una prueba compara `files/` con la plantilla de URTC-DOCS y se omite cuando ese repositorio no está al lado. La lógica del bloqueo se prueba en URTC-DOCS.
+La batería tiene 343 pruebas (`python -m unittest discover -s tests`). Comprueban que `files/` contiene exactamente los archivos compartidos, que cada uno es válido y se genera con el nombre de un repositorio, que se detecta una copia editada o ausente, que el bloqueo de este repositorio coincide con sus archivos y su versión, y el manifiesto, el registro de cambios y los documentos. Una prueba compara `files/` con la plantilla de URTC-DOCS y se omite cuando ese repositorio no está al lado. La lógica del bloqueo se prueba en URTC-DOCS.
 
 ## 🏗️ Compilación y publicación
 
-`build.sh` / `build.bat` suben la versión del conjunto, comprueban las copias y ejecutan las pruebas; `build-test.sh` / `build-test.bat` comprueban sin cambiar ninguna versión; `run.sh` / `run.bat` listan el conjunto. Una versión nueva del conjunto se hace cambiando un archivo de `files/` y su copia, subiendo la versión una sola vez por lote y adoptando el conjunto en los repositorios; véase [la guía](docs/TAKING_THE_SET.md).
+`build.sh` / `build.bat` comprueban las copias y ejecutan las pruebas sin cambiar la versión; `build-test.sh` / `build-test.bat` comprueban sin cambiar ninguna versión; `run.sh` / `run.bat` listan el conjunto. Una versión nueva del conjunto se hace cambiando un archivo de `files/` y su copia, subiendo la versión una sola vez por lote y adoptando el conjunto en los repositorios; véase [la guía](docs/TAKING_THE_SET.md).
 
 ## 📂 Estructura del repositorio
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     la comprobación del conjunto, la validación del repositorio y las copias que lleva este repositorio
 ├── tests/                                     pruebas del conjunto, del candado y del repositorio
 ├── docs/                                      el formato del candado y cómo tomar el conjunto
-├── .github/                                   CI, comparación nocturna y plantillas de incidencias y pull requests
+├── .github/                                   CI, comparación a mano y plantillas de incidencias y pull requests
 ├── images/                                    banner y dibujos de este README
 ├── build.sh build.bat                         scripts de compilación
 ├── build-test.sh build-test.bat               scripts de compilación y pruebas que no cambian nada del repositorio

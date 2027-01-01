@@ -34,4 +34,6 @@ REM Lists the shared set (version and SHA-256 of each file); "run.bat check" che
 cd /d "%~dp0"
 
 python tools\devtools_set.py %*
+set "RESULT=%ERRORLEVEL%"
 %KEEP_OPEN%
+exit /b %RESULT%

@@ -36,7 +36,7 @@ echo * 3. Report the result and keep an interactive terminal open.
 echo *****************************************************************************
 echo.
 REM HYDRA_UMC_SCRIPT_STANDARD_BANNER_END
-REM Builds URTC-DEVTOOLS: raises the version, checks the shared set and runs the tests.
+REM Builds URTC-DEVTOOLS: reads the version, checks the shared set and runs the tests.
 setlocal enabledelayedexpansion
 rem Keep the window open for people, never in automation (CI / URTC_CI).
 set "KEEP_OPEN=pause"

@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | 版本 | `0.1.2` |
 | 成熟度 | 雏形 |
-| 测试 | 338 (`python -m unittest discover -s tests`) |
+| 测试 | 343 (`python -m unittest discover -s tests`) |
 | 技术栈 | Python / GitHub Actions / JSON |
 | 目标 | 使用者的电脑 |
 | 真实硬件 | 不适用：这里的内容不在硬件上运行 |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | 部分 | 状态 | 仓库能够证明的内容 |
 | --- | :---: | --- |
-| 软件 | 🟡 | 整套工具、它的列表和检查；只在电脑上运行过，在一个虚拟的仓库家族上试验：它取用整套工具、被人为弄坏、再恢复；家族中的每个仓库都带有锁文件，每晚的运行会对它们进行比较。 |
+| 软件 | 🟡 | 整套工具、它的列表和检查；只在电脑上运行过，在一个虚拟的仓库家族上试验：它取用整套工具、被人为弄坏、再恢复；家族中的每个仓库都带有锁文件，手动启动的比较会检查它们。 |
 | 测试 | 🟡 | 每次推送时测试套件都会在 CI 中通过。 |
 | 安全 | 🟠 | 锁文件记录 SHA-256 哈希，用来发现被改动的副本或已过时的副本；它是一致性检查，不是签名。 |
 | 文档 | 🟡 | 提供八种语言的 README 和锁文件格式；翻译未经母语者审阅。 |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # 在 URTC-DOCS 中：把整套工�
 
 ## 🧪 测试
 
-测试套件共有 338 个测试（`python -m unittest discover -s tests`）。它们检查 `files/` 恰好包含共用文件，每个文件都有效并能用仓库名生成，被改动或缺失的副本能被发现，本仓库的锁与其文件和版本一致，以及清单、变更日志和文档。一个测试把 `files/` 与 URTC-DOCS 的模板比较，该仓库不在旁边时会跳过。锁的逻辑在 URTC-DOCS 中测试。
+测试套件共有 343 个测试（`python -m unittest discover -s tests`）。它们检查 `files/` 恰好包含共用文件，每个文件都有效并能用仓库名生成，被改动或缺失的副本能被发现，本仓库的锁与其文件和版本一致，以及清单、变更日志和文档。一个测试把 `files/` 与 URTC-DOCS 的模板比较，该仓库不在旁边时会跳过。锁的逻辑在 URTC-DOCS 中测试。
 
 ## 🏗️ 构建与发布
 
-`build.sh` / `build.bat` 提升整套工具的版本、检查副本并运行测试；`build-test.sh` / `build-test.bat` 在不改变任何版本的情况下检查；`run.sh` / `run.bat` 列出整套工具。新版本的做法是：改动 `files/` 中的文件及其副本，整批只提升一次版本，然后把这套工具带入各仓库；参见[指南](docs/TAKING_THE_SET.md)。
+`build.sh` / `build.bat` 检查副本并运行测试，不改变版本；`build-test.sh` / `build-test.bat` 在不改变任何版本的情况下检查；`run.sh` / `run.bat` 列出整套工具。新版本的做法是：改动 `files/` 中的文件及其副本，整批只提升一次版本，然后把这套工具带入各仓库；参见[指南](docs/TAKING_THE_SET.md)。
 
 ## 📂 仓库结构
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     整套工具的检查、仓库校验以及本仓库自带的副本
 ├── tests/                                     整套工具、锁文件和仓库的单元测试
 ├── docs/                                      锁文件的格式以及如何采用整套工具
-├── .github/                                   CI、夜间比较、议题和拉取请求模板
+├── .github/                                   CI、手动比较、议题和拉取请求模板
 ├── images/                                    横幅和本 README 的图片
 ├── build.sh build.bat                         构建脚本
 ├── build-test.sh build-test.bat               不改动仓库的构建与测试脚本

@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.1.2` |
 | Maturità | Impalcatura |
-| Test | 338 (`python -m unittest discover -s tests`) |
+| Test | 343 (`python -m unittest discover -s tests`) |
 | Tecnologia | Python / GitHub Actions / JSON |
 | Destinazione | Il PC di chi lo usa |
 | Su hardware reale | Non applicabile: nulla qui gira su hardware |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | Parte | Stato | Ciò che il repository può dimostrare |
 | --- | :---: | --- |
-| Software | 🟡 | L'insieme, il suo elenco e il suo controllo; eseguito solo su un computer, su una famiglia virtuale di repository che prende l'insieme, viene danneggiata e guarisce; ogni repository della famiglia porta il lock e un'esecuzione notturna li confronta. |
+| Software | 🟡 | L'insieme, il suo elenco e il suo controllo; eseguito solo su un computer, su una famiglia virtuale di repository che prende l'insieme, viene danneggiata e guarisce; ogni repository della famiglia porta il lock e un confronto avviato a mano li controlla. |
 | Test | 🟡 | La suite di test passa nella CI a ogni push. |
 | Sicurezza | 🟠 | Il lock registra hash SHA-256 per trovare una modifica o una copia rimasta indietro; è un controllo di coerenza, non una firma. |
 | Documentazione | 🟡 | README in otto lingue e formato del lock; le traduzioni non sono state riviste da madrelingua. |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # da URTC-DOCS: mettere l'insieme e
 
 ## 🧪 Test
 
-La suite ha 338 test (`python -m unittest discover -s tests`). Verificano che `files/` contenga esattamente i file condivisi, che ciascuno sia valido e si generi con il nome di un repository, che una copia modificata o mancante venga trovata, che il lock di questo repository corrisponda ai suoi file e alla sua versione, oltre a manifesto, registro delle modifiche e documenti. Un test confronta `files/` con il modello di URTC-DOCS e viene saltato quando quel repository non è accanto. La logica del lock è testata in URTC-DOCS.
+La suite ha 343 test (`python -m unittest discover -s tests`). Verificano che `files/` contenga esattamente i file condivisi, che ciascuno sia valido e si generi con il nome di un repository, che una copia modificata o mancante venga trovata, che il lock di questo repository corrisponda ai suoi file e alla sua versione, oltre a manifesto, registro delle modifiche e documenti. Un test confronta `files/` con il modello di URTC-DOCS e viene saltato quando quel repository non è accanto. La logica del lock è testata in URTC-DOCS.
 
 ## 🏗️ Compilazione e rilascio
 
-`build.sh` / `build.bat` alzano la versione dell'insieme, controllano le copie ed eseguono i test; `build-test.sh` / `build-test.bat` controllano senza cambiare alcuna versione; `run.sh` / `run.bat` elencano l'insieme. Una nuova versione dell'insieme si fa cambiando un file in `files/` e la sua copia, alzando la versione una sola volta per tutto il lotto e prendendo l'insieme nei repository; vedi [la guida](docs/TAKING_THE_SET.md).
+`build.sh` / `build.bat` controllano le copie ed eseguono i test senza cambiare la versione; `build-test.sh` / `build-test.bat` controllano senza cambiare alcuna versione; `run.sh` / `run.bat` elencano l'insieme. Una nuova versione dell'insieme si fa cambiando un file in `files/` e la sua copia, alzando la versione una sola volta per tutto il lotto e prendendo l'insieme nei repository; vedi [la guida](docs/TAKING_THE_SET.md).
 
 ## 📂 Struttura del repository
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     il controllo dell'insieme, la validazione del repository e le copie che porta
 ├── tests/                                     test dell'insieme, del lock e del repository
 ├── docs/                                      il formato del lock e come prendere l'insieme
-├── .github/                                   CI, confronto notturno, modelli di issue e pull request
+├── .github/                                   CI, confronto a mano, modelli di issue e pull request
 ├── images/                                    banner e immagini di questo README
 ├── build.sh build.bat                         script di build
 ├── build-test.sh build-test.bat               script di build e test che non cambiano nulla nel repository

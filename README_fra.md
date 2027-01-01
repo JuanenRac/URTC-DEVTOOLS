@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.2` |
 | Maturité | Ébauche |
-| Tests | 338 (`python -m unittest discover -s tests`) |
+| Tests | 343 (`python -m unittest discover -s tests`) |
 | Technologie | Python / GitHub Actions / JSON |
 | Cible | Le PC de la personne qui l'utilise |
 | Sur matériel réel | Sans objet : rien ici ne s'exécute sur du matériel |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | Partie | État | Ce que le dépôt peut démontrer |
 | --- | :---: | --- |
-| Logiciel | 🟡 | L'ensemble, son listage et son contrôle ; exécuté seulement sur un ordinateur, sur une famille virtuelle de dépôts qui prend l'ensemble, est abîmée puis guérit ; chaque dépôt de la famille porte le verrou et une exécution nocturne les compare. |
+| Logiciel | 🟡 | L'ensemble, son listage et son contrôle ; exécuté seulement sur un ordinateur, sur une famille virtuelle de dépôts qui prend l'ensemble, est abîmée puis guérit ; chaque dépôt de la famille porte le verrou et une comparaison lancée à la main les contrôle. |
 | Tests | 🟡 | La suite de tests passe dans la CI à chaque push. |
 | Sécurité | 🟠 | Le verrou garde des empreintes SHA-256 pour repérer une modification ou une copie en retard ; c'est un contrôle de cohérence, pas une signature. |
 | Documentation | 🟡 | README en huit langues et format du verrou ; les traductions n'ont pas été relues par des locuteurs natifs. |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # depuis URTC-DOCS : placer l'ensem
 
 ## 🧪 Tests
 
-La suite compte 338 tests (`python -m unittest discover -s tests`). Ils vérifient que `files/` contient exactement les fichiers partagés, que chacun est valide et se génère avec le nom d'un dépôt, qu'une copie modifiée ou absente est trouvée, que le verrou de ce dépôt correspond à ses fichiers et à sa version, ainsi que le manifeste, le journal des modifications et les documents. Un test compare `files/` au modèle d'URTC-DOCS et s'ignore quand ce dépôt n'est pas à côté. La logique du verrou est testée dans URTC-DOCS.
+La suite compte 343 tests (`python -m unittest discover -s tests`). Ils vérifient que `files/` contient exactement les fichiers partagés, que chacun est valide et se génère avec le nom d'un dépôt, qu'une copie modifiée ou absente est trouvée, que le verrou de ce dépôt correspond à ses fichiers et à sa version, ainsi que le manifeste, le journal des modifications et les documents. Un test compare `files/` au modèle d'URTC-DOCS et s'ignore quand ce dépôt n'est pas à côté. La logique du verrou est testée dans URTC-DOCS.
 
 ## 🏗️ Compilation et publication
 
-`build.sh` / `build.bat` montent la version de l'ensemble, contrôlent les copies et lancent les tests ; `build-test.sh` / `build-test.bat` contrôlent sans changer aucune version ; `run.sh` / `run.bat` listent l'ensemble. Une nouvelle version de l'ensemble se fait en changeant un fichier de `files/` et sa copie, en montant la version une fois pour tout le lot et en prenant l'ensemble dans les dépôts ; voir [le guide](docs/TAKING_THE_SET.md).
+`build.sh` / `build.bat` contrôlent les copies et lancent les tests sans changer la version ; `build-test.sh` / `build-test.bat` contrôlent sans changer aucune version ; `run.sh` / `run.bat` listent l'ensemble. Une nouvelle version de l'ensemble se fait en changeant un fichier de `files/` et sa copie, en montant la version une fois pour tout le lot et en prenant l'ensemble dans les dépôts ; voir [le guide](docs/TAKING_THE_SET.md).
 
 ## 📂 Structure du dépôt
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     le contrôle de l'ensemble, la validation du dépôt et les copies que porte ce dépôt
 ├── tests/                                     tests de l'ensemble, du verrou et du dépôt
 ├── docs/                                      le format du verrou et comment prendre l'ensemble
-├── .github/                                   CI, comparaison nocturne, modèles de tickets et de pull requests
+├── .github/                                   CI, comparaison à la main, modèles de tickets et de pull requests
 ├── images/                                    bannière et images de ce README
 ├── build.sh build.bat                         scripts de compilation
 ├── build-test.sh build-test.bat               scripts de compilation et de test qui ne changent rien au dépôt

@@ -54,8 +54,19 @@ def workflows(repo: Path) -> dict[str, str]:
     return {p.name: p.read_text(encoding="utf-8").replace("\r\n", "\n") for p in files}
 
 
+def own_actions(repo: Path) -> dict[str, str]:
+    """The composite actions of a repository: what they use runs in its CI like a step of a workflow."""
+    folder = repo / ".github" / "actions"
+    files = sorted([*folder.glob("*/action.yml"), *folder.glob("*/action.yaml")])
+    return {f"actions/{p.parent.name}/{p.name}": p.read_text(encoding="utf-8").replace("\r\n", "\n") for p in files}
+
+
 def security_findings(name: str, text: str) -> list[str]:
     found = []
+    action = name.startswith("actions/")    # an action has no permissions of its own
+    block = re.search(r"(?m)^permissions:[ \t]*\n((?:[ \t]+.*\n?)+)", text)
+    if block and re.search(r"(?m)^[ \t]+[\w-]+:[ \t]*write\b", block.group(1)):
+        found.append(f"{name}: gives a write permission to the whole workflow")
     for number, line in enumerate(text.splitlines(), 1):
         match = USES.match(line)
         if not match:
@@ -69,7 +80,7 @@ def security_findings(name: str, text: str) -> list[str]:
             continue
         if not SHA.match(target):
             found.append(f"{name}:{number}: {target} is not pinned to a commit hash")
-    if not re.search(r"(?m)^permissions:", text):
+    if not action and not re.search(r"(?m)^permissions:", text):
         found.append(f"{name}: no top-level permissions block")
     for number, line in enumerate(text.splitlines(), 1):
         code = line.split("#", 1)[0]
@@ -127,7 +138,8 @@ def main(argv: list[str] | None = None) -> int:
         print("WORKFLOW_TEMPLATES=SKIP no repository with workflows next to this one")
         return 0
     everything = {repo.name: workflows(repo) for repo in repos}
-    findings = [f"{repo}/{item}" for repo, files in everything.items() for name, text in files.items()
+    repos_by_name = {repo.name: repo for repo in repos}
+    findings = [f"{repo}/{item}" for repo, files in everything.items() for name, text in {**files, **own_actions(repos_by_name[repo])}.items()
                 for item in security_findings(name, text)]
     differences = drift(everything)
     for line in findings:
