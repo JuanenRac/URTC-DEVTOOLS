@@ -24,6 +24,7 @@ TOOLS = ROOT / "files" / "tools"
 def load(name: str):
     sys.path.insert(0, str(TOOLS))
     spec = importlib.util.spec_from_file_location(f"honest_{name}", TOOLS / f"{name}.py")
+    assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
