@@ -19,7 +19,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Format-Python%20%2B%20JSON-083fa1.svg" alt="Format">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
-  <img src="https://img.shields.io/badge/Tests-338-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-343-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -35,7 +35,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.2` |
 | Maturity | Scaffolding |
-| Tests | 338 (`python -m unittest discover -s tests`) |
+| Tests | 343 (`python -m unittest discover -s tests`) |
 | Stack | Python / GitHub Actions / JSON |
 | Target | The PC of the person using it |
 | On real hardware | Not applicable: nothing here runs on hardware |
@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 
 | Part | Status | What the repository can show |
 | --- | :---: | --- |
-| Software | 🟡 | The set, its listing and its check; run only on a computer, on a virtual family of repositories that takes the set, is broken and heals; every repository of the family carries the lock and a nightly run compares them. |
+| Software | 🟡 | The set, its listing and its check; run only on a computer, on a virtual family of repositories that takes the set, is broken and heals; every repository of the family carries the lock and a comparison started by hand checks them. |
 | Tests | 🟡 | The test suite passes in the CI on every push. |
 | Security | 🟠 | The lock records SHA-256 hashes to find an edit or a copy that fell behind; it is a consistency check, not a signature. |
 | Documentation | 🟡 | README in eight languages and the lock format; the translations were not reviewed by native speakers. |
@@ -90,11 +90,11 @@ python tools/sync_repo_tools.py --apply      # from URTC-DOCS: put the set and t
 
 ## 🧪 Testing
 
-The suite has 338 tests (`python -m unittest discover -s tests`). They check that `files/` holds exactly the shared files, that each one is valid and renders with the name of a repository, that an edited or missing copy is found, that the lock of this repository matches its files and version, and the manifest, the changelog and the documents. One test compares `files/` with the template of URTC-DOCS and skips when that repository is not next to this one. The lock logic itself is tested in URTC-DOCS.
+The suite has 343 tests (`python -m unittest discover -s tests`). They check that `files/` holds exactly the shared files, that each one is valid and renders with the name of a repository, that an edited or missing copy is found, that the lock of this repository matches its files and version, and the manifest, the changelog and the documents. One test compares `files/` with the template of URTC-DOCS and skips when that repository is not next to this one. The lock logic itself is tested in URTC-DOCS.
 
 ## 🏗️ Build & Release
 
-`build.sh` / `build.bat` raise the version of the set, check the copies and run the tests; `build-test.sh` / `build-test.bat` check without changing any version; `run.sh` / `run.bat` list the set. A new version of the set is made by changing a file in `files/` and its copy, raising the version once for the whole batch and taking the set into the repositories; see [the guide](docs/TAKING_THE_SET.md).
+`build.sh` / `build.bat` check the copies and run the tests without changing the version; `build-test.sh` / `build-test.bat` check without changing any version; `run.sh` / `run.bat` list the set. A new version of the set is made by changing a file in `files/` and its copy, raising the version once for the whole batch and taking the set into the repositories; see [the guide](docs/TAKING_THE_SET.md).
 
 ## 📂 Repository Structure
 
@@ -111,7 +111,7 @@ URTC-DEVTOOLS/
 ├── tools/                                     the check of the set, the repository validation and the copies this repository carries
 ├── tests/                                     unit tests of the set, of the lock and of the repository
 ├── docs/                                      the lock format and how to take the set
-├── .github/                                   CI, nightly comparison, issue and pull-request templates
+├── .github/                                   CI, comparison by hand, issue and pull-request templates
 ├── images/                                    banner and the pictures of this README
 ├── build.sh build.bat                         build scripts
 ├── build-test.sh build-test.bat               build and test scripts that change nothing in the repository

@@ -216,7 +216,7 @@ class BuildScriptsDoNotBumpTests(TemporaryTree):
                 folder.mkdir()
                 (folder / "build.sh").write_text(f"set -e\n{call}\n", encoding="utf-8")
                 self.assertEqual(policy.check_build_scripts_do_not_bump(folder),
-                                 "building must never change the version; run bump explicitly (tools/hydra_project_tool.py bump): build.sh:2")
+                                 "building must never change the version; run bump explicitly (bump_version.py or bump_manifest_version.py): build.sh:2")
 
     def test_comment_and_print_lines_are_not_calls(self):
         text = "# python bump_version.py\nREM bump_version\n:: bump_version\necho bump_version\nprintf 'bump_version'\nWrite-Host bump_version\n// bump_version\n\n   \n"

@@ -4,6 +4,12 @@ All notable changes to this repository are listed here. The version of this repo
 
 ## [Unreleased]
 
+- **A check that did not run is not a pass:** `tools/build_test.py` fails when it finds no Python file, and ends with 75 (not done) when the tests could not run or a build is locked; folders above the repository no longer hide its files.
+- **The host tests in WSL receive the variables that govern them** (`ALLOW_LOCAL_BUILD`, `URTC_SANITIZE`, `URTC_HOST_RUNNER`, `HOST_CC`).
+- `run.bat` and `build-test.bat` keep the result; `bump_version.py` also moves the manifest; building never raises the version, and the documents say so.
+- A header is taken as generated only when a comment says so; the workflow control also reads the actions of a repository and reports a write permission given to a whole workflow; the `coverage` of the CI is pinned.
+- The copies of other repositories are behind until they take the set again.
+
 ### Fixed
 
 - **`bump_version.py` no longer eats the blank line behind the version:** the pattern of the version line ended in `\s*$`, which also matched the line break and the blank lines that follow, so a bump rewrote `version = "0.0.9"` followed by an empty line (or the end of the file) without the line break and the blank lines; the line must now end after spaces or tabs only. `tests/test_bump_version_layout.py` covers the blank line, the final newline, several blank lines and the mirrored package version.

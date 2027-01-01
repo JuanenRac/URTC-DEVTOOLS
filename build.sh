@@ -30,7 +30,7 @@ printf '%s\n' "* 3. Report the result and keep an interactive terminal open."
 printf '%s\n' "*******************************************************************************"
 printf '\n'
 # HYDRA_UMC_SCRIPT_STANDARD_BANNER_END
-# Builds URTC-DEVTOOLS: raises the version, checks the shared set and runs the tests.
+# Builds URTC-DEVTOOLS: reads the version, checks the shared set and runs the tests.
 #
 # Usage:
 #   chmod +x build.sh   (one-time)

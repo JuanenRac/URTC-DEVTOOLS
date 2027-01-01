@@ -70,6 +70,11 @@ def main() -> int:
             )
             INIT_FILE.write_text(new_init_text, encoding="utf-8")
 
+    manifest = PYPROJECT_FILE.parent / "urtc.project.json"
+    if manifest.is_file():
+        written = manifest.read_bytes().decode("utf-8")
+        manifest.write_bytes(re.sub(r'("version"\s*:\s*")[^"]*(")', rf"\g<1>{new_str}\g<2>", written, count=1).encode("utf-8"))
+
     print(f"Version bumped: {old_str} -> {new_str}")
     return 0
 

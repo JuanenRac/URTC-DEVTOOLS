@@ -217,7 +217,7 @@
           "path": "tools/_doc_policy.py"
         }
       },
-      "urtc_sha256": "5b25d141fe51e3f9c85bbaacf5cbe6cea0469cb00efcf8f7badcf093858f4022"
+      "urtc_sha256": "27f409debf4cee818ab71c0f976bb66f82a3c50de6465e4f0a99b28722d7e669"
     },
     {
       "path": "tools/_tracked_names.py",
@@ -245,7 +245,7 @@
           "path": "files/tools/_file_headers.py"
         }
       },
-      "urtc_sha256": "4234ae81e4c32eaba69e2f7c50e993f92ad682cacde582a766c44189d5b18634"
+      "urtc_sha256": "36e5722131a7ec8508a84d5e887fc40c372155a394579e81d895107d26fe2fd4"
     },
     {
       "path": "tools/_profile_paths.py",
@@ -317,7 +317,7 @@
           "path": "files/.github/actions/urtc-baseline/action.yml"
         }
       },
-      "urtc_sha256": "db27c4695add07f6f4fcc023ace57282c463925ea678dbc34e3fa3d9c4c8bcdb"
+      "urtc_sha256": "8753d1b3cc451ea2ed42bf4fe0588f641439835aa545d0d9177c7a90dde55cf9"
     },
     {
       "path": "tools/run_host_tests.py",
@@ -331,7 +331,7 @@
           "path": "files/tools/run_host_tests.py"
         }
       },
-      "urtc_sha256": "cd68638d867d382544dbc3d63c9bcd8ab576aec07e736b762c2a6de79f1d7d98"
+      "urtc_sha256": "a76454985c92f0ae46fe0a90d887304aad54bbd42d14f7c033b83d6638af1267"
     },
     {
       "path": "tools/build_test.py",
@@ -345,7 +345,7 @@
           "path": "files/tools/build_test.py"
         }
       },
-      "urtc_sha256": "c20ab0f8aed5a102eb2e9682b31e411f9c7245e5b1d588ea8e47fa1e688d5770"
+      "urtc_sha256": "ca8636e4a5431a908d4bd45cc76f4ecde00bb4046ed529d7b1ff7ac02e728c92"
     },
     {
       "path": "tools/sync_manifests.py",

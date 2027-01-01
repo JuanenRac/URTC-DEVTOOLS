@@ -112,7 +112,7 @@ class LocalBuildLock(unittest.TestCase):
     def test_every_stack_that_compiles_is_skipped_without_permission(self):
         for stack in ("rust", "go", "android", "flutter", "firmware-c"):
             result = self.full(stack)
-            self.assertEqual(result.returncode, 2, stack + result.stderr)
+            self.assertEqual(result.returncode, 75, stack + result.stderr)
             self.assertIn("BUILD_TEST=SKIPPED", result.stdout)
             self.assertNotIn("BUILD_TEST=PASS", result.stdout)
 
