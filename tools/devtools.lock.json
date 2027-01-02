@@ -10,16 +10,16 @@
     "tools/_doc_policy.py": "8c3597da18e46badfeff89cf504803148cdff6aa1b0e17b6efd0eeab78086663",
     "tools/_file_headers.py": "8f2cb5063c4ffe4ee53f51a31f8bc80ff6c31168fb7d7dc3c0543279011d60cd",
     "tools/_profile_paths.py": "69614662ce0f0b4252d48e5af6c0fa151e3d462e6159bd5cf8376c4073c739b7",
-    "tools/_readme_parity.py": "0cd9418b8ab97209c8d8bb52214ae3982ee01cd83a23e8e59056ff375a172fca",
+    "tools/_readme_parity.py": "c72148505e48f5052c295995b85ea6c7a25686cdbba515dd37f21412537dd865",
     "tools/_readme_svg.py": "aa18ba5a0266bce6ec0a26aea5fc19d3422aa818311dd991a2e04370484c7925",
     "tools/_tracked_names.py": "30b7dcc0ee68b976c09a6a1316c094e244b582321a4a4ccea289347015f89b91",
-    "tools/build_test.py": "802048ef000c678213636dfda362f279cdaf3341e0445b3fe22af1694ee030d8",
+    "tools/build_test.py": "7efef816d633ea26ff6c8719f329d2bffda9c97ca0c4509586b25afa99b5739c",
     "tools/make_architecture.py": "90332f8d8f47e5e72adc4d77e8c00e3b1ffa6cd4a12326001625261212e23521",
     "tools/make_structure.py": "288089ae082cb691ebcda0d709bdeffbeff3ce99a50db251b6fdc3d0aaef3d3a",
     "tools/pretty_run.py": "1698bfec531568afaf5319f0a220e9bf7c0087f39cbf5e6e88e7035bfc1327c5",
     "tools/run_host_tests.py": "1c21f5019bbc97c2d9bc2bf0d4ec405b5e79e78e76cf2d0fcf3cc7a4e3eec6c3",
     "tools/status_lights.py": "4d7c1493ab8abd2857f02a1504045304e141a39cadd2405872a36014ba99a7cd",
-    "tools/sync_manifests.py": "a12202988d734ea8c0be62b086b6ad688ae999d48ccd9c722a36160ac354aba0",
+    "tools/sync_manifests.py": "2bc0134d5f06a2d73326e2a962a73291b0645f6494330cbe16fa387bb8afd5a5",
     "tools/universal_readme_check.py": "27efb7ad0f0786dbdd1d5b3c9f8a21bcf9a93fad0c902284aabd92c1939cd69d"
   }
 }

@@ -86,6 +86,47 @@ class Headers(unittest.TestCase):
             self.assertIsNone(headers.needs_line(text), text)
 
 
+class NodeTests(unittest.TestCase):
+    def commands(self, scripts: dict[str, str], browser: bool) -> list[str]:
+        module = load("build_test")
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        (base / "package.json").write_text(json.dumps({"scripts": scripts}), encoding="utf-8")
+        seen: list[str] = []
+        with mock.patch.object(module, "ROOT", base), mock.patch.object(module, "run", lambda *command, **options: seen.append(" ".join(command[1:]))):
+            module.run_node_tests("npm", browser)
+        return seen
+
+    def test_the_coverage_floor_is_checked_as_the_ci_does(self):
+        self.assertEqual(self.commands({"test": "x", "test:coverage": "y", "test:e2e": "z"}, False), ["run test:coverage"])
+        self.assertEqual(self.commands({"test": "x"}, False), ["test --if-present"])
+
+    def test_the_browser_tests_run_only_when_asked(self):
+        self.assertEqual(self.commands({"test:e2e": "z"}, True), ["test --if-present", "run test:e2e"])
+
+
+@unittest.skipUnless(os.name == "nt", "the .bat scripts run on Windows")
+class BatScriptsOnWindows(unittest.TestCase):
+    def copy(self, python_source: str) -> Path:
+        base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, base, True)
+        (base / "tools").mkdir()
+        for name in ("run.bat", "build-test.bat", "test.bat"):
+            shutil.copy(ROOT / name, base / name)
+        (base / "tools" / "devtools_set.py").write_text(python_source, encoding="utf-8")
+        (base / "tools" / "build_test.py").write_text(python_source, encoding="utf-8")
+        return base
+
+    def test_each_script_ends_with_the_result_of_its_program(self):
+        environment = dict(os.environ, CI="1", PRETTY_RUN="1")
+        environment.pop("URTC_PYTHON", None)
+        for code in (0, 1, 75):
+            base = self.copy(f"raise SystemExit({code})\n")
+            for name in ("run.bat", "build-test.bat", "test.bat"):
+                done = subprocess.run(["cmd", "/d", "/c", str(base / name)], env=environment, capture_output=True, stdin=subprocess.DEVNULL, timeout=120)
+                self.assertEqual(done.returncode, code, (name, done.stdout[-400:]))
+
+
 class RunScripts(unittest.TestCase):
     def test_run_bat_and_build_test_bat_keep_the_result(self):
         self.assertIn('exit /b %RESULT%', (ROOT / "run.bat").read_text(encoding="utf-8"))

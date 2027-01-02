@@ -190,6 +190,21 @@ def run_python_extra(config: dict) -> None:
         run(sys.executable, *item["args"], cwd=cwd)
 
 
+def run_node_tests(npm: str, browser: bool) -> None:
+    """The tests as the CI runs them: with the coverage floor when the repository has one. The browser tests need a browser, so they are asked for."""
+    scripts = json.loads((ROOT / "package.json").read_text(encoding="utf-8")).get("scripts", {})
+    if "test:coverage" in scripts:
+        run(npm, "run", "test:coverage")
+    else:
+        run(npm, "test", "--if-present")
+    if "test:e2e" not in scripts:
+        return
+    if browser:
+        run(npm, "run", "test:e2e")
+    else:
+        print("E2E_TESTS=SKIPPED the browser tests were not run here (--e2e runs them; the CI does)")
+
+
 def wsl_command() -> list[str]:
     """The WSL command line of a firmware build on Windows: the distribution of URTC_WSL_DISTRO / URTC_WSL_DISTRIBUTION, or the default one."""
     wsl = ["wsl.exe"]
@@ -244,6 +259,7 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(errors="replace")  # the output of a tool may hold characters the console cannot write
     parser = argparse.ArgumentParser(description="Run a non-versioning build check for this repository.")
     parser.add_argument("--check", action="store_true", help="the light check: nothing is built and no test is run")
+    parser.add_argument("--e2e", action="store_true", help="node: also run the browser tests (npm run test:e2e), off by default")
     args = parser.parse_args(argv)
 
     manifest, stack = load_manifest()
@@ -277,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print("NODE_DEPENDENCIES=REUSED existing node_modules")
         run(npm, "run", "typecheck", "--if-present")
-        run(npm, "test", "--if-present")
+        run_node_tests(npm, args.e2e)
         run(npm, "run", "lint", "--if-present")
     elif stack == "rust":
         run("cargo", "build", "--all-targets")
