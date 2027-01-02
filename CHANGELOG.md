@@ -9,6 +9,9 @@ All notable changes to this repository are listed here. The version of this repo
 - `run.bat` and `build-test.bat` keep the result; `bump_version.py` also moves the manifest; building never raises the version, and the documents say so.
 - A header is taken as generated only when a comment says so; the workflow control also reads the actions of a repository and reports a write permission given to a whole workflow; the `coverage` of the CI is pinned.
 - The copies of other repositories are behind until they take the set again.
+- **The local check of a web app matches the CI:** `tools/build_test.py` runs `test:coverage` when the repository has it, says that the browser tests were not run, and `--e2e` runs them (off by default).
+- `tools/build_test.json` runs the tests of this repository, so its own `test.sh` no longer only compiles; the `.bat` scripts are run for real by the tests on Windows.
+- The set takes the git time limit of the translation check and the better reading of CI workflows of the manifest facts, which two repositories carried ahead of it; the documents no longer say the comparison runs every night.
 
 ### Fixed
 

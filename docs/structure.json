@@ -176,14 +176,14 @@
         {
           "name": ".github/",
           "desc": {
-            "en": "CI, nightly comparison, issue and pull-request templates",
-            "es": "CI, comparación nocturna y plantillas de incidencias y pull requests",
-            "de": "CI, nächtlicher Vergleich, Vorlagen für Issues und Pull Requests",
-            "fr": "CI, comparaison nocturne, modèles de tickets et de pull requests",
-            "it": "CI, confronto notturno, modelli di issue e pull request",
-            "zh": "CI、夜间比较、议题和拉取请求模板",
-            "ja": "CI、夜間比較、Issue と PR のテンプレート",
-            "pt": "CI, comparação noturna e modelos de problemas e pull requests"
+            "en": "CI, comparison run by hand, issue and pull-request templates",
+            "es": "CI, comparación a mano y plantillas de incidencias y pull requests",
+            "de": "CI, Vergleich von Hand, Vorlagen für Issues und Pull Requests",
+            "fr": "CI, comparaison à la main, modèles de tickets et de pull requests",
+            "it": "CI, confronto a mano, modelli di issue e pull request",
+            "zh": "CI、手动比较、议题和拉取请求模板",
+            "ja": "CI、手動の比較、Issue と PR のテンプレート",
+            "pt": "CI, comparação manual e modelos de problemas e pull requests"
           }
         },
         {

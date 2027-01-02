@@ -83,6 +83,6 @@ The registry also lists `expected_repositories`: the repositories that must carr
 | Windows line endings | nothing: it is the same text |
 | An action not pinned to a commit, or a workflow on `pull_request_target` | a `SECURITY` line of `tools/workflow_templates.py`, and a `DRIFT` line when the copies of the workflow differ |
 
-`python tools/fleet_simulation.py` takes the set into the family, breaks it three ways and heals it, and prints `FLEET_SIMULATION=PASS`. `tests/test_fleet_simulation.py` runs the scenarios; when URTC-DOCS is next to this repository the same virtual family is also checked with `urtc_docs.devtools_lock`, the checker that runs every night, and both must give the same findings.
+`python tools/fleet_simulation.py` takes the set into the family, breaks it three ways and heals it, and prints `FLEET_SIMULATION=PASS`. `tests/test_fleet_simulation.py` runs the scenarios; when URTC-DOCS is next to this repository the same virtual family is also checked with `urtc_docs.devtools_lock`, the checker of the comparison run by hand, and both must give the same findings.
 
-What it does not prove: the real repositories moving to the lock one by one, the bot that writes the workflows, and the nightly job over days. The physical test is the first real run of `sync_repo_tools.py --apply` over the family followed by a night of `check_repo_tools.py --require-siblings` with nothing reported.
+What it does not prove: the real repositories moving to the lock one by one, the bot that writes the workflows, and the comparison over days. The physical test is the first real run of `sync_repo_tools.py --apply` over the family followed by a run of `check_repo_tools.py --require-siblings` with nothing reported.

@@ -111,7 +111,7 @@
           "path": "tools/_readme_parity.py"
         }
       },
-      "urtc_sha256": "c7e73b6a46d06b98eb6cb0d664e1d9fae2324f62d50b522e43fd0b6f45698868"
+      "urtc_sha256": "b99be095823b6d4f199477290bc97ed06a5518b3f86665d44e7e2eeab06e14c9"
     },
     {
       "path": "tools/status_lights.py",
@@ -345,7 +345,7 @@
           "path": "files/tools/build_test.py"
         }
       },
-      "urtc_sha256": "ca8636e4a5431a908d4bd45cc76f4ecde00bb4046ed529d7b1ff7ac02e728c92"
+      "urtc_sha256": "11ac37688e559a1d15a4c35b176e379ea55181d5c9b1266b5a337a7019b46655"
     },
     {
       "path": "tools/sync_manifests.py",
@@ -371,7 +371,7 @@
           "path": "tools/sync_manifests.py"
         }
       },
-      "urtc_sha256": "a12202988d734ea8c0be62b086b6ad688ae999d48ccd9c722a36160ac354aba0"
+      "urtc_sha256": "2bc0134d5f06a2d73326e2a962a73291b0645f6494330cbe16fa387bb8afd5a5"
     }
   ]
 }

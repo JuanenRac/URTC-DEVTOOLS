@@ -78,10 +78,10 @@
       "id": "tests",
       "column": 1,
       "level": "tested",
-      "title": "Tests and nightly",
+      "title": "Tests",
       "lines": [
         "unit tests, the repository",
-        "check and a nightly comparison",
+        "check and a comparison run by hand",
         "with the other repositories"
       ],
       "code": [
